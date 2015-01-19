@@ -1,13 +1,11 @@
 Integration example with resolvers
 
-hi and welcome to gdx-pay :)
+this is a guide for integrating gdx-pay in your libgdx project.
+in this example we have only 1 IAP product that simply is a "buy the full version" ENTITLEMENT item.
 
-in my game TankWar (available on ouya and amazon fire tv box/stick) i designed it this way:
-i have only 1 IAP product that simply is a "buy the full version" ENTITLEMENT item (it makes multiplayer available)
+the purchaseObserver goes into the main game-class (core-project):
 
-the purchaseObserver goes into the main game-class Tanks.java:
-
-[code]	public PurchaseManagerConfig purchaseManagerConfig;
+	public PurchaseManagerConfig purchaseManagerConfig;
 	public PurchaseObserver purchaseObserver = new PurchaseObserver() {
 
 		@Override
@@ -55,13 +53,12 @@ the purchaseObserver goes into the main game-class Tanks.java:
 		@Override
 		public void handlePurchaseCanceled () {
 		}
-	};[/code]
+	};
 
 
-this code is in main class Tanks.java too and checks the purchases.... and if a purchase was made... this code sends a message to the gamescreen to reload the full version:
-[code]	protected boolean checkTransaction (String ID) {
+this code is in the main class too (core-project) and checks the purchases.... and if a purchase was made... this code sends a message to the gamescreen to reload the full version (you will have to write your own logic here!!):
+	protected boolean checkTransaction (String ID) {
 		boolean returnbool = false;
-
 		if (productID_TANKWAR_MULTIPLAYER.equals(ID)) {
 			PeDialogEvent purchasedmultiplayerEvent = new PeDialogEvent();
 			purchasedmultiplayerEvent.setType(PeDialogEvent.Type.purchasedDualPlayer);
@@ -69,7 +66,7 @@ this code is in main class Tanks.java too and checks the purchases.... and if a 
 			returnbool = true;
 		}
 		return returnbool;
-	}[/code]
+	}
 
 last but not least i create the config in the main-class too, because the config is not platform-specific (my IAP items are named the same on all platforms):
 
