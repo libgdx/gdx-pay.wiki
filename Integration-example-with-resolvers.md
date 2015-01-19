@@ -1,0 +1,1 @@
+Integration example with resolvers
