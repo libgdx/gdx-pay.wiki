@@ -57,16 +57,17 @@ the purchaseObserver goes into the main game-class (core-project):
 
 
 this code is in the main class too (core-project) and checks the purchases.... and if a purchase was made... this code sends a message to the gamescreen to reload the full version (you will have to write your own logic here!!):
-	protected boolean checkTransaction (String ID) {
-		boolean returnbool = false;
-		if (productID_TANKWAR_MULTIPLAYER.equals(ID)) {
-			PeDialogEvent purchasedmultiplayerEvent = new PeDialogEvent();
-			purchasedmultiplayerEvent.setType(PeDialogEvent.Type.purchasedDualPlayer);
-			notify(purchasedmultiplayerEvent);
-			returnbool = true;
-		}
-		return returnbool;
-	}
+
+`	protected boolean checkTransaction (String ID) {`
+		`boolean returnbool = false;`
+		`if (productID_TANKWAR_MULTIPLAYER.equals(ID)) {`
+			`PeDialogEvent purchasedmultiplayerEvent = new PeDialogEvent();`
+			`purchasedmultiplayerEvent.setType(PeDialogEvent.Type.purchasedDualPlayer);`
+			`notify(purchasedmultiplayerEvent);`
+			`returnbool = true;`
+		`}`
+		`return returnbool;`
+	`}`
 
 last but not least i create the config in the main-class too, because the config is not platform-specific (my IAP items are named the same on all platforms):
 
