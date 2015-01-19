@@ -56,7 +56,7 @@ the purchaseObserver goes into the main game-class (core-project):
 	};
 
 
-this code is in the main class too (core-project) and checks the purchases.... and if a purchase was made... this code sends a message to the gamescreen to reload the full version (you will have to write your own logic here!!):
+this code is in the main class too (core-project) and checks the purchases.... and if a purchase was made... this code sends a message to the gamescreen to reload the full version (you will have to put your own logic here!!):
 
 	protected boolean checkTransaction (String ID) {
 		boolean returnbool = false;
@@ -69,20 +69,20 @@ this code is in the main class too (core-project) and checks the purchases.... a
 		return returnbool;
 	}
 
-last but not least i create the config in the main-class too, because the config is not platform-specific (my IAP items are named the same on all platforms):
+last but not least we create the config in the main-class too, because in this example the config is not platform-specific (IAP items are named the same on all platforms):
 
-[code]	public Tanks () {
+	public Tanks () {
 		super();
 
 		// ---- IAP: define products ---------------------
 		purchaseManagerConfig = new PurchaseManagerConfig();
 		purchaseManagerConfig.addOffer(new Offer().setType(OfferType.ENTITLEMENT).setIdentifier(productID_TANKWAR_MULTIPLAYER));
-	}[/code]
+	}
 
 
-now if you want to target multiple platforms (which should be your reason to use gdx-pay :) then you should at first have an interface or abstract class that defines how your "platformResolvers" should work. in my case i implemented an abstract class because there is lots to do that is not platform specific. i implemented it a bit different then the wiki says because i had some troubles with nullpointer. so i implemented it in a way that you can either set a purchasemanager manually or just let it NULL and ten PurchaseSystem.getManager() will be called (which should bind the correct manager via reflection in the background):
+now if you want to target multiple platforms (which should be your reason to use gdx-pay :) then you should at first have an interface or abstract class that defines how your "platformResolvers" should work. in this case we implement an abstract class because there is lots to do that is not platform specific. i implement it a bit different then the wiki says because i had some troubles with nullpointer. so i implemented it in a way that you can either set a purchasemanager manually or just let it NULL and the PurchaseSystem.getManager() will be called (which should bind the correct manager via reflection in the background):
 
-[code]public abstract class PlatformResolver {
+public abstract class PlatformResolver {
 
 	protected PurchaseManager mgr;
 
@@ -129,12 +129,11 @@ now if you want to target multiple platforms (which should be your reason to use
 		return mgr;
 	}
 }
-[/code]
 
-now you implement the concrete platformresolvers for the platforms you want to target. it works like this: it takes the pre-build purchase-config from the main game.class object and adds the platform-specific Store-Key (if this is needed). then it calls the initializeIAP method of the abstract super-class PlatformResolver to let it install the manager with the enhanced config. in this case it will be called with purchasemanager = null .... so the PurchaseSystem will detect and add the manager automatically via reflection.
-this is my AndroidResolver for Google play:
+now we implement the concrete platformresolvers for the platforms we want to target (in the specific libgdx-projects). it works like this: it takes the pre-build purchase-config from the main game.class object and adds the platform-specific stuff (for ex. Store-Key if this is needed). then it calls the initializeIAP method of the abstract super-class PlatformResolver to let it install the manager with the enhanced config. in this case it will be called with purchasemanager = null .... so the PurchaseSystem will detect and add the manager automatically via reflection.
+this is the AndroidResolver for Google play:
 
-[code]public class AndroidResolver extends PlatformResolver {
+public class AndroidResolver extends PlatformResolver {
 
 	private final static String GOOGLEKEY = "..............................";
 	static final int RC_REQUEST = 10001;	// (arbitrary) request code for the purchase flow
@@ -152,11 +151,11 @@ this is my AndroidResolver for Google play:
 		
 		initializeIAP(null, tanks.purchaseObserver, config);	
 	}
-}[/code]
+}
 
-for a comparison.... this is my OUYAResolver:
+for a comparison.... this is an OUYAResolver:
 
-[code]public class OUYAResolver extends PlatformResolver {
+public class OUYAResolver extends PlatformResolver {
 	
 	//--------------- OUYA IN APP PURCH. -----------------------------------
 	static final String OUYA_DEVELOPER_ID = ".................";		
@@ -176,24 +175,24 @@ for a comparison.... this is my OUYAResolver:
 				new Object[] { OUYA_DEVELOPER_ID, KEYPATH });
 		
 		initializeIAP(null, tanks.purchaseObserver, config);	
-	}[/code]
+	}
 
 
-the last thing you will have to do is to bind the correct platform resolver to you game:
-i do it manually.... my main game-class defines static ints for the platform i want to target:
+the last thing we will have to do is to bind the correct platform resolver to our game:
+here we do it manually.... the main game-class defines static ints for the platforms we want to target:
 
-[code]// ----- app stores -------------------------
+// ----- app stores -------------------------
 	public static final int APPSTORE_UNDEFINED = 0;
 	public static final int APPSTORE_GOOGLE = 1;
 	public static final int APPSTORE_OUYA = 2;
 	public static final int APPSTORE_AMAZON = 3;
 	public static final int APPSTORE_DESKTOP = 4;
 
-	public static final int ISAPPSTORE = APPSTORE_GOOGLE;[/code]
+	public static final int ISAPPSTORE = APPSTORE_GOOGLE;
 
-now my AndroidLauncher handles the concrete binding in onCreate():
+now our AndroidLauncher handles the concrete binding in onCreate():
 
-[code]	@Override
+	@Override
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		
@@ -212,19 +211,19 @@ now my AndroidLauncher handles the concrete binding in onCreate():
 		else if(Tanks.ISAPPSTORE == Tanks.APPSTORE_AMAZON) {
 			Game.setPlatformResolver(new AmazonFireResolver(tanks, this));
 		}
-	}[/code]
+	}
 
 
-now you are done :)
+now we are done :)
 remember to set the correct KEYS! and you will have to build your own checkTransaction method.
 and notice that there are two ways for purchases:
 1. a direct purchase
 2. an indirect purchase via purchase-restore that checks if the user has purchased the product in the past
 
-Ahhh... last but not least you will have to call the methods....:
-- in my LoadingScreen i call in the constructor:
-    game.getPlatformResolver().requestPurchaseRestore();	//---- check for purchases
-- in my gameScreen you can buy the full version:
+last but not least you will have to call the methods somewhere:
+- in the LoadingScreen constructor we can check for purchases of the user in the past:
+    game.getPlatformResolver().requestPurchaseRestore();
+- in the gameScreen we can let the user buy the full version:
     game.getPlatformResolver().requestPurchase(Tanks.productID_TANKWAR_MULTIPLAYER);
 
 hope this helps people && good luck
