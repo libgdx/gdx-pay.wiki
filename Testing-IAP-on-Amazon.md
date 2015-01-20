@@ -6,7 +6,7 @@
 * go to your amazon developer account -> apps -> in-app-items and download the JSON Data File (amazon.sdktester.json)
 * your in-app-items must be in "live" state 
 * upload the amazon.sdktester.json to your Fire TV via adb push:
-   adb push C:\the\file\location\amazon.sdktester.json /mnt/sdcard/ 
+   * adb push C:\the\file\location\amazon.sdktester.json /mnt/sdcard/ 
 * get the "Amazon App Tester" app from the app-store and install it
 * configure how the Amazon App Tester should respond to your purchase requests
 
