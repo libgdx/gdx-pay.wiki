@@ -217,13 +217,13 @@ now our AndroidLauncher handles the concrete binding in onCreate():
 now we are done :)
 remember to set the correct KEYS! and you will have to build your own checkTransaction method.
 and notice that there are two ways for purchases:
-1. a direct purchase
-2. an indirect purchase via purchase-restore that checks if the user has purchased the product in the past
+* a direct purchase
+* an indirect purchase via purchase-restore that checks if the user has purchased the product in the past
 
 last but not least you will have to call the methods somewhere:
-- in the LoadingScreen constructor we can check for purchases of the user in the past:
+* in the LoadingScreen constructor we can check for purchases of the user in the past:
     game.getPlatformResolver().requestPurchaseRestore();
-- in the gameScreen we can let the user buy the full version:
+* in the gameScreen we can let the user buy the full version:
     game.getPlatformResolver().requestPurchase(Tanks.productID_TANKWAR_MULTIPLAYER);
 
 Please note that the Apple iOS Store has a special requirement:
