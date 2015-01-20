@@ -82,7 +82,7 @@ last but not least we create the config in the main-class too, because in this e
 
 now if you want to target multiple platforms (which should be your reason to use gdx-pay :) then you should at first have an interface or abstract class that defines how your "platformResolvers" should work. in this case we implement an abstract class because there is lots to do that is not platform specific. i implement it a bit different then the wiki says because i had some troubles with nullpointer. so i implemented it in a way that you can either set a purchasemanager manually or just let it NULL and the PurchaseSystem.getManager() will be called (which should bind the correct manager via reflection in the background):
 
-public abstract class PlatformResolver {
+	public abstract class PlatformResolver {
 
 	protected PurchaseManager mgr;
 
@@ -128,12 +128,12 @@ public abstract class PlatformResolver {
 	public PurchaseManager getPurchaseManager () {
 		return mgr;
 	}
-}
+	}
 
 now we implement the concrete platformresolvers for the platforms we want to target (in the specific libgdx-projects). it works like this: it takes the pre-build purchase-config from the main game.class object and adds the platform-specific stuff (for ex. Store-Key if this is needed). then it calls the initializeIAP method of the abstract super-class PlatformResolver to let it install the manager with the enhanced config. in this case it will be called with purchasemanager = null .... so the PurchaseSystem will detect and add the manager automatically via reflection.
 this is the AndroidResolver for Google play:
 
-public class AndroidResolver extends PlatformResolver {
+	public class AndroidResolver extends PlatformResolver {
 
 	private final static String GOOGLEKEY = "..............................";
 	static final int RC_REQUEST = 10001;	// (arbitrary) request code for the purchase flow
@@ -151,11 +151,11 @@ public class AndroidResolver extends PlatformResolver {
 		
 		initializeIAP(null, tanks.purchaseObserver, config);	
 	}
-}
+	}
 
 for a comparison.... this is an OUYAResolver:
 
-public class OUYAResolver extends PlatformResolver {
+	public class OUYAResolver extends PlatformResolver {
 	
 	//--------------- OUYA IN APP PURCH. -----------------------------------
 	static final String OUYA_DEVELOPER_ID = ".................";		
@@ -181,7 +181,7 @@ public class OUYAResolver extends PlatformResolver {
 the last thing we will have to do is to bind the correct platform resolver to our game:
 here we do it manually.... the main game-class defines static ints for the platforms we want to target:
 
-// ----- app stores -------------------------
+	// ----- app stores -------------------------
 	public static final int APPSTORE_UNDEFINED = 0;
 	public static final int APPSTORE_GOOGLE = 1;
 	public static final int APPSTORE_OUYA = 2;
@@ -225,6 +225,9 @@ last but not least you will have to call the methods somewhere:
     game.getPlatformResolver().requestPurchaseRestore();
 - in the gameScreen we can let the user buy the full version:
     game.getPlatformResolver().requestPurchase(Tanks.productID_TANKWAR_MULTIPLAYER);
+
+Please note that the Apple iOS Store has a special requirement:
+Apps for the iOS Store should not call PurchaseSystem.restore() directly. Restoring purchases shall only be called when a user explicitly requests it. In your application add a [Restore Purchases] button which in turn will call this method. If you don't provide a button for purchase restores in your iOS apps, they will be rejected!
 
 hope this helps people && good luck
 
