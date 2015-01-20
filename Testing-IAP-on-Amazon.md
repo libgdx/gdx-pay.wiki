@@ -1,7 +1,5 @@
 # Testing IAP on Amazon Fire TV box / Fire TV stick
 
-!!! TO BE CONTINUED !!!
-
 * sideload your app to the amazon device via adb or directly out of your IDE
 * go to your amazon developer account -> apps -> in-app-items and download the JSON Data File (amazon.sdktester.json)
 * your in-app-items must be in "live" state 
