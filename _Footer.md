@@ -1,1 +1,0 @@
-gdx-pay - the libgdx in-app-purchasing API
