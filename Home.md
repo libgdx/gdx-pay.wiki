@@ -1,3 +1,41 @@
-Welcome to gdx-pay - the libgdx in-app-purchasing API
+# Welcome to gdx-pay - the libgdx in-app-purchasing API
 
 Please feel free to add your best-practices for integrating gdx-pay in libgdx-projects.
+
+***
+
+## things we will describe (when we have time to ;)
+* PurchaseObserver: is the listener that reacts to purchases and purchase restores
+
+* PurchaseManagerConfig: configures the purchaseManager with products (offers) and store-parameters
+  * List<Offer>: the IAP products of your app 
+  * Map<String, Object> storeParams: for storeName, storeKeys, etc.
+
+* Offer: defines a single IAP product
+  * OfferType 
+  * String identifier
+
+* OfferType
+  * CONSUMABLE: can be purchased multiple times and diminishes once used 
+  * ENTITLEMENT: can only be purchased once (e.g. one time upgrade)
+  * SUBSCRIPTION: entitlements that are bound by a period of time. Renew automatically at the end of the time period
+
+* Transaction: is what you get back into the purchaseObserver when a purchase has happened or purchases have been restored
+  * String identifier
+  * String storeName
+  * String orderId
+  * String requestId
+  * String userId
+  * Date purchaseTime
+  * String purchaseText
+  * int purchaseCost
+  * String purchaseCostCurrency
+  * Date reversalTime
+  * String reversalText
+  * String transactionData
+  * String transactionDataSignature
+
+* Information: these are additional informations about the products your app offers
+  * localName
+  * localDescription
+  * localPricing
