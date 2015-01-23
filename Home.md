@@ -15,6 +15,13 @@ Please feel free to add your best-practices for integrating gdx-pay in libgdx-pr
   * OfferType 
   * String identifier
 
+   Note: There is a specialty about Offers:
+   if you use OpenIAB in the backend (thats the case for most stores except OUYA) then you must define your offers per store like this:
+     * offer.putIdentifierForStore(PurchaseManagerConfig.STORE_NAME_ANDROID_GOOGLE, productID_TANKWAR_MULTIPLAYER);
+   if you use a none PoenIAB backend (like OUYA or a self coded purchasemanager) then you must use:
+     * offer.setIdentifier(productID_TANKWAR_MULTIPLAYER);
+     i would recommend to set both values.
+
 * OfferType
   * CONSUMABLE: can be purchased multiple times and diminishes once used 
   * ENTITLEMENT: can only be purchased once (e.g. one time upgrade)
