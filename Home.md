@@ -18,8 +18,10 @@ Please feel free to add your best-practices for integrating gdx-pay in libgdx-pr
 Note: There is a specialty about Offers:
 if you use OpenIAB in the backend (thats the case for most stores except OUYA) then you must define your offers per store like this:
   * offer.putIdentifierForStore(PurchaseManagerConfig.STORE_NAME_ANDROID_GOOGLE, productID_TANKWAR_MULTIPLAYER);
-if you use a none PoenIAB backend (like OUYA or a self coded purchasemanager) then you must use:
+
+if you use a none openIAB backend (like OUYA or a self coded purchasemanager) then you must use:
   * offer.setIdentifier(productID_TANKWAR_MULTIPLAYER);
+
 i would recommend to set both values.
 
 * OfferType
