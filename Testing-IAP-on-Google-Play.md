@@ -6,3 +6,7 @@
 * add test-users
 
 * delete purchases via google wallet
+
+
+https://github.com/onepf/OpenIAB/wiki/Google-Play#test
+
