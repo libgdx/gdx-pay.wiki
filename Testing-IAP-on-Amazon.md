@@ -11,3 +11,6 @@
 * delete purchases in the Amazon App Tester -> In-App-Purchasing API -> manage transactions -> delete / delete all
 
 [app tester instructions](https://developer.amazon.com/public/apis/earn/in-app-purchasing/docs-v2/installing-and-configuring-app-tester)
+
+
+https://github.com/onepf/OpenIAB/wiki/How-To-support-Amazon-Appstore#test
