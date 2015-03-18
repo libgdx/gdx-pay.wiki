@@ -60,7 +60,7 @@ In your **GWT project** you use:
 <dependency>
   <groupId>com.badlogicgames.gdxpay</groupId>
   <artifactId>gdx-pay-gwt-googlewallet</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
