@@ -217,7 +217,7 @@ now our AndroidLauncher handles the concrete binding in onCreate():
 	}
 
 
-the getters and setters for the plaformResolver belongs to you main game class. check here:
+the getters and setters for the plaformResolver belong to you main game class. check here:
 [https://bitbucket.org/just4phil/gdxpayexample/src/....](https://bitbucket.org/just4phil/gdxpayexample/src/b86dd21d2a06da477c78f2e911d189d69b393890/core/src/com/mygdx/game/GdxPayExample.java?at=master)
 
 now we are done :)
