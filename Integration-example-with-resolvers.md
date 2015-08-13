@@ -3,6 +3,9 @@ Integration example with resolvers
 this is a guide for integrating gdx-pay in your libgdx project.
 in this example we have only 1 IAP product that simply is a "buy the full version" ENTITLEMENT item.
 
+check the sources here:
+[https://bitbucket.org/just4phil/gdxpayexample/src](https://bitbucket.org/just4phil/gdxpayexample/src)
+
 the purchaseObserver goes into the main game-class (core-project):
 
 	public PurchaseManagerConfig purchaseManagerConfig;
