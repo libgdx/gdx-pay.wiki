@@ -1,5 +1,7 @@
 # Welcome to gdx-pay - the libgdx in-app-purchasing API
 
+To get started, see the readme at the bottom of the [opening page](https://github.com/libgdx/gdx-pay).
+
 Please feel free to add your best-practices for integrating gdx-pay in libgdx-projects.
 
 ***
