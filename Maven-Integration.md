@@ -8,7 +8,7 @@ Please note gdx-pay comes in two flavors:
 
 #### Client-Side API
 
-In your **core project** you use:
+In your **core project** you use (for the latest version, check the vdx-pay github homepage; might not be 0.6.0 anymore):
 ```xml
 <dependency>
   <groupId>com.badlogicgames.gdxpay</groupId>
@@ -78,4 +78,3 @@ In your **GWT project** you use:
   <version>0.6.0</version>
 </dependency>
 ```
-
