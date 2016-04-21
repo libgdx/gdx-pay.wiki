@@ -31,9 +31,9 @@ Users may find that the proguard settings defined in the readme are insufficient
 	  public protected *;
 	}
 
-       -keep public class com.badlogic.gdx.pay.android.googleplay.AndroidGooglePlayPurchaseManager {
-          public protected *;
-       }
+	-keep public class com.badlogic.gdx.pay.android.googleplay.AndroidGooglePlayPurchaseManager {
+	  public protected *;
+	}
 
 
 
