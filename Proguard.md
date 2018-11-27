@@ -1,4 +1,6 @@
-Users may find that the proguard settings defined in the readme are insufficient, in which case I found the following to work:
+Your Proguard settings are depend of the purchase systems you are using. Check the documentation of the payment service implementations you are using for the minimal Proguard configuration.
+
+This is the superset of all implementations:
 
 	-keep class com.android.vending.billing.**
 	-keep class com.amazon.** {*;}
