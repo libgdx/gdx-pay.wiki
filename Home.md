@@ -8,6 +8,8 @@ Please feel free to add your best-practices for integrating gdx-pay in libgdx-pr
 
 ## Short glossary of classes
 
+* **PurchaseManager**: interface to interact with the IAP store
+
 * **PurchaseObserver**: is the listener that reacts to purchases and purchase restores
 
 * **PurchaseManagerConfig**: configures the purchaseManager with products (offers) and store-parameters
