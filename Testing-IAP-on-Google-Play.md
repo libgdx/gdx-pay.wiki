@@ -3,4 +3,4 @@
 * Add testers to your closed alpha build so they see the new IAPs and also add these testers as "licensed testers" (Settings -> Account details -> Licsensed) so they are not being charged
 * Testers must join the alpha test channel and can test (in my experiences they can also test with a debug build)
 
-[Longer description by Google](https://github.com/googlesamples/android-play-billing/tree/master/TrivialDrive_v2#getting-started)
+[Longer description by Google](https://developer.android.com/google/play/billing/billing_testing)
